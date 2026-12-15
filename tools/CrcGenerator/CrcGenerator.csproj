@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Regenerates the algorithm classes, facades, test data and benchmark cases from the
+    algorithm definitions in Algorithms.cs. Run from the repository root:
+
+      dotnet run (with the project option) tools/CrcGenerator
+
+    See tools/CrcGenerator/README.md. It is not part of NullFX.CRC.sln and is never packed or shipped.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsPublishable>false</IsPublishable>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Independent CRC implementation, used only to produce the known values written into the tests. -->
+    <PackageReference Include="System.Data.HashFunction.CRC" Version="2.0.0" />
+  </ItemGroup>
+</Project>

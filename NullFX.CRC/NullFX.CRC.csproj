@@ -3,17 +3,17 @@
 	<PropertyGroup>
 		<TargetFrameworks>netstandard2.0;netcoreapp3.1;net40;net45;net46;net47;net48;net6.0;net7.0;net8.0;net10.0</TargetFrameworks>
 		<AssemblyName>NullFX.CRC</AssemblyName>
-		<Description>NullFX CRC is a small set of CRC utilities (crc8, crc16, and crc32) written in C# and released under the MIT License</Description>
+		<Description>NullFX CRC is a fast, dependency-free set of table-driven CRC utilities written in C# and released under the MIT License. It implements every algorithm in the RevEng CRC catalogue for the polynomials Wikipedia lists (CRC-1 through CRC-64, including CRC-8, CRC-16/MODBUS, CRC-16/KERMIT, CRC-32, CRC-32C and CRC-64/XZ), plus the Massa-K CRC-16.</Description>
 		<Copyright>2023 Steve Whitley</Copyright>
 		<GeneratePackageOnBuild>false</GeneratePackageOnBuild>
 		<Authors>Steve Whitley</Authors>
 		<Company>NullFX Software</Company>
-		<PackageTags>CRC8 CRC16 CRC32</PackageTags>
+		<PackageTags>CRC CRC8 CRC16 CRC24 CRC32 CRC32C CRC64 checksum Modbus Kermit XMODEM CCITT</PackageTags>
 		<PackageProjectUrl>https://github.com/nullfx/NullFX.CRC</PackageProjectUrl>
 		<RepositoryUrl>https://github.com/nullfx/NullFX.CRC</RepositoryUrl>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<Owners>Steve Whitley</Owners>
-		<Summary>NullFX CRC is a small set of CRC utilities (crc8, crc16, and crc32) written in C# and released under the MIT License</Summary>
+		<Summary>NullFX CRC is a fast, dependency-free set of table-driven CRC utilities written in C# and released under the MIT License. It implements every algorithm in the RevEng CRC catalogue for the polynomials Wikipedia lists (CRC-1 through CRC-64, including CRC-8, CRC-16/MODBUS, CRC-16/KERMIT, CRC-32, CRC-32C and CRC-64/XZ), plus the Massa-K CRC-16.</Summary>
 		<Title>NullFX CRC</Title>
 		<PublishRepositoryUrl>true</PublishRepositoryUrl>
 		<IncludeSymbols>true</IncludeSymbols>
@@ -30,6 +30,8 @@
 		<!-- SYSLIB0051: legacy formatter-based serialization constructor on UnknownAlgorithmException
 		     (kept for compatibility; marked [Obsolete] on net8.0+ to match the base Exception). -->
 		<NoWarn>$(NoWarn);SYSLIB0051</NoWarn>
+		<!-- Ship XML documentation so every algorithm class is described in IntelliSense. -->
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<SignAssembly>True</SignAssembly>
 		<AssemblyOriginatorKeyFile>NullFX.CRC.snk</AssemblyOriginatorKeyFile>
 	</PropertyGroup>
