@@ -9,6 +9,8 @@
   <ItemGroup>
     <!-- FluentAssertions is held on 7.x: 8.x moved to a commercial license. -->
     <PackageReference Include="FluentAssertions" Version="7.2.0" />
+    <!-- Independent CRC implementation the tests compare against. -->
+    <PackageReference Include="System.Data.HashFunction.CRC" Version="2.0.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4">

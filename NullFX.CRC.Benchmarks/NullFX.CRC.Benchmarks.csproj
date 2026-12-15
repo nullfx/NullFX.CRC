@@ -10,6 +10,9 @@
 	<ItemGroup>
 		<PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
 		<PackageReference Include="System.Data.HashFunction.CRC" Version="2.0.0" />
+		<!-- 11.x adds Crc32ParameterSet / Crc64ParameterSet, so it can compute every 32 and 64 bit algorithm; it supports net10.0. -->
+		<PackageReference Include="System.IO.Hashing" Version="11.0.1" />
+		<PackageReference Include="Crc32.NET" Version="2.1.0" />
 	</ItemGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\NullFX.CRC\NullFX.CRC.csproj" />

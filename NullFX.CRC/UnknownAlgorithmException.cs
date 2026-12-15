@@ -28,23 +28,50 @@ using System;
 using System.Runtime.Serialization;
 
 namespace NullFX.CRC {
+    /// <summary>
+    /// Thrown by <see cref="Crc16"/> when it is given a <see cref="Crc16Algorithm"/> value it does not define.
+    /// </summary>
     [Serializable]
     public class UnknownAlgorithmException : Exception {
+        /// <summary>
+        /// The algorithm that was requested.
+        /// </summary>
         public Crc16Algorithm Algorithm { get; set; }
 
+        /// <summary>
+        /// Creates an exception with the default message.
+        /// </summary>
         public UnknownAlgorithmException ( ) {
         }
 
+        /// <summary>
+        /// Creates an exception for the specified algorithm.
+        /// </summary>
+        /// <param name="algorithm">The algorithm that was requested</param>
         public UnknownAlgorithmException ( Crc16Algorithm algorithm ) {
             this.Algorithm = algorithm;
         }
 
+        /// <summary>
+        /// Creates an exception with the specified message.
+        /// </summary>
+        /// <param name="message">The message that describes the error</param>
         public UnknownAlgorithmException ( string message ) : base ( message ) {
         }
 
+        /// <summary>
+        /// Creates an exception with the specified message and inner exception.
+        /// </summary>
+        /// <param name="message">The message that describes the error</param>
+        /// <param name="innerException">The exception that caused this exception</param>
         public UnknownAlgorithmException ( string message, Exception innerException ) : base ( message, innerException ) {
         }
 
+        /// <summary>
+        /// Creates an exception from serialized data.
+        /// </summary>
+        /// <param name="info">The serialized object data</param>
+        /// <param name="context">The source or destination of the serialized data</param>
 #if NET8_0_OR_GREATER
         [Obsolete(DiagnosticId = "SYSLIB0051")]
 #endif
