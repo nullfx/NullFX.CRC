@@ -147,372 +147,389 @@ NullFX.CRC implements 99 algorithms, from CRC-1 to CRC-64, including CRC-8/MAXIM
 
 ## Benchmarks
 
-_BenchmarkDotNet ShortRun results for v2.0.0, run locally on an Apple M3 Pro (Arm64). Later releases replace them with results from the release workflow's GitHub-hosted runner. Absolute timings vary between runs and machines; compare rows within a table._
+_BenchmarkDotNet ShortRun results from the release build for v2.0.1 on a GitHub-hosted runner. Absolute timings vary between runs and machines; compare rows within a table._
 
 ```
 
-BenchmarkDotNet v0.15.8, macOS 27.2.1 (26B131) [Darwin 27.2.0]
-Apple M3 Pro, 1 CPU, 12 logical and 12 physical cores
-.NET SDK 10.0.405
-  [Host]   : .NET 10.0.16 (10.0.16, 10.0.1626.57010), Arm64 RyuJIT armv8.0-a
-  ShortRun : .NET 10.0.16 (10.0.16, 10.0.1626.57010), Arm64 RyuJIT armv8.0-a
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.26100.33828/24H2/2024Update/HudsonValley) (Hyper-V)
+AMD EPYC 9V45 2.60GHz, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 11.0.100
+  [Host]   : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+  ShortRun : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
 
-Job=ShortRun  IterationCount=3  IterationTime=250ms  
+Job=ShortRun  IterationCount=3  IterationTime=100ms  
 LaunchCount=1  WarmupCount=3  
 
 ```
-| Method              | Algorithm                | Mean        | Error        | StdDev    | Ratio | RatioSD |
-|-------------------- |------------------------- |------------:|-------------:|----------:|------:|--------:|
-| **NullFxCrc**           | **CRC-1**                    |    **572.8 ns** |      **4.96 ns** |   **0.27 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-1                    | 19,206.8 ns |  7,596.03 ns | 416.36 ns | 33.53 |    0.63 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-3/GSM**                |    **578.8 ns** |    **166.13 ns** |   **9.11 ns** |  **1.00** |    **0.02** |
-| DataHashFunctionCrc | CRC-3/GSM                | 19,036.9 ns |  7,657.62 ns | 419.74 ns | 32.89 |    0.77 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-3/ROHC**               |    **544.0 ns** |      **1.90 ns** |   **0.10 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-3/ROHC               | 16,440.4 ns |    975.05 ns |  53.45 ns | 30.22 |    0.09 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-4/G-704**              |    **542.4 ns** |     **17.24 ns** |   **0.94 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-4/G-704              | 16,453.8 ns |  1,227.70 ns |  67.29 ns | 30.33 |    0.12 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-4/INTERLAKEN**         |    **574.7 ns** |     **24.76 ns** |   **1.36 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-4/INTERLAKEN         | 18,739.1 ns |    116.61 ns |   6.39 ns | 32.61 |    0.07 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-5/EPC-C1G2**           |    **572.4 ns** |      **2.60 ns** |   **0.14 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-5/EPC-C1G2           | 18,702.5 ns |    175.38 ns |   9.61 ns | 32.67 |    0.02 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-5/G-704**              |    **556.6 ns** |    **281.79 ns** |  **15.45 ns** |  **1.00** |    **0.03** |
-| DataHashFunctionCrc | CRC-5/G-704              | 17,061.1 ns | 12,975.54 ns | 711.23 ns | 30.67 |    1.33 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-5/USB**                |    **556.4 ns** |    **301.52 ns** |  **16.53 ns** |  **1.00** |    **0.04** |
-| DataHashFunctionCrc | CRC-5/USB                | 16,969.7 ns |  7,815.95 ns | 428.42 ns | 30.52 |    1.02 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-6/CDMA2000-A**         |    **592.3 ns** |    **431.12 ns** |  **23.63 ns** |  **1.00** |    **0.05** |
-| DataHashFunctionCrc | CRC-6/CDMA2000-A         | 19,326.3 ns | 14,343.81 ns | 786.23 ns | 32.66 |    1.59 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-6/CDMA2000-B**         |    **574.7 ns** |     **36.17 ns** |   **1.98 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-6/CDMA2000-B         | 18,726.4 ns |    852.70 ns |  46.74 ns | 32.59 |    0.12 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-6/DARC**               |    **557.5 ns** |    **292.69 ns** |  **16.04 ns** |  **1.00** |    **0.03** |
-| DataHashFunctionCrc | CRC-6/DARC               | 16,200.7 ns |    180.62 ns |   9.90 ns | 29.08 |    0.71 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-6/G-704**              |    **543.9 ns** |     **16.60 ns** |   **0.91 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-6/G-704              | 16,386.4 ns |    433.29 ns |  23.75 ns | 30.13 |    0.06 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-6/GSM**                |    **572.8 ns** |     **15.36 ns** |   **0.84 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-6/GSM                | 18,882.8 ns |  2,158.19 ns | 118.30 ns | 32.96 |    0.18 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-7/MMC**                |    **573.7 ns** |     **17.98 ns** |   **0.99 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-7/MMC                | 18,705.9 ns |    939.48 ns |  51.50 ns | 32.61 |    0.09 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-8/AUTOSAR**            |    **572.7 ns** |      **5.13 ns** |   **0.28 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-8/AUTOSAR            |  2,347.4 ns |     83.45 ns |   4.57 ns |  4.10 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-8/BLUETOOTH**          |    **540.8 ns** |     **16.96 ns** |   **0.93 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-8/BLUETOOTH          |  3,437.7 ns |     55.77 ns |   3.06 ns |  6.36 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-8/CDMA2000**           |    **572.7 ns** |     **16.59 ns** |   **0.91 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-8/CDMA2000           |  2,350.1 ns |     79.19 ns |   4.34 ns |  4.10 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-8/DARC**               |    **541.0 ns** |      **6.80 ns** |   **0.37 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-8/DARC               |  3,486.6 ns |     60.01 ns |   3.29 ns |  6.45 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-8/DVB-S2**             |    **573.7 ns** |      **7.18 ns** |   **0.39 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-8/DVB-S2             |  2,354.5 ns |     67.11 ns |   3.68 ns |  4.10 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-8/GSM-A**              |    **573.8 ns** |     **17.48 ns** |   **0.96 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-8/GSM-A              |  2,288.8 ns |     18.30 ns |   1.00 ns |  3.99 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-8/GSM-B**              |    **583.1 ns** |     **95.66 ns** |   **5.24 ns** |  **1.00** |    **0.01** |
-| DataHashFunctionCrc | CRC-8/GSM-B              |  2,290.6 ns |     43.10 ns |   2.36 ns |  3.93 |    0.03 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-8/HITAG**              |    **575.8 ns** |    **116.22 ns** |   **6.37 ns** |  **1.00** |    **0.01** |
-| DataHashFunctionCrc | CRC-8/HITAG              |  2,335.9 ns |     90.32 ns |   4.95 ns |  4.06 |    0.04 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-8/I-432-1**            |    **573.6 ns** |     **26.62 ns** |   **1.46 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-8/I-432-1            |  2,352.7 ns |    165.35 ns |   9.06 ns |  4.10 |    0.02 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-8/I-CODE**             |    **572.3 ns** |      **2.14 ns** |   **0.12 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-8/I-CODE             |  2,346.1 ns |     34.21 ns |   1.88 ns |  4.10 |    0.00 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-8/LTE**                |    **571.8 ns** |      **7.73 ns** |   **0.42 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-8/LTE                |  2,337.3 ns |    226.16 ns |  12.40 ns |  4.09 |    0.02 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-8/MAXIM-DOW**          |    **541.1 ns** |      **5.74 ns** |   **0.31 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-8/MAXIM-DOW          |  3,442.0 ns |     74.06 ns |   4.06 ns |  6.36 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-8/MIFARE-MAD**         |    **572.0 ns** |      **3.82 ns** |   **0.21 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-8/MIFARE-MAD         |  2,267.9 ns |     11.86 ns |   0.65 ns |  3.96 |    0.00 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-8/NRSC-5**             |    **571.7 ns** |     **12.53 ns** |   **0.69 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-8/NRSC-5             |  2,359.0 ns |    771.19 ns |  42.27 ns |  4.13 |    0.06 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-8/OPENSAFETY**         |    **642.5 ns** |    **454.44 ns** |  **24.91 ns** |  **1.00** |    **0.05** |
-| DataHashFunctionCrc | CRC-8/OPENSAFETY         |  2,363.3 ns |    208.30 ns |  11.42 ns |  3.68 |    0.12 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-8/ROHC**               |    **541.6 ns** |      **5.69 ns** |   **0.31 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-8/ROHC               |  3,475.0 ns |     67.92 ns |   3.72 ns |  6.42 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-8/SAE-J1850**          |    **573.6 ns** |      **9.79 ns** |   **0.54 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-8/SAE-J1850          |  2,351.3 ns |     50.03 ns |   2.74 ns |  4.10 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-8/SMBUS**              |    **573.1 ns** |      **4.86 ns** |   **0.27 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-8/SMBUS              |  2,333.2 ns |     82.68 ns |   4.53 ns |  4.07 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-8/TECH-3250**          |    **543.1 ns** |     **11.39 ns** |   **0.62 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-8/TECH-3250          |  3,450.4 ns |    320.16 ns |  17.55 ns |  6.35 |    0.03 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-8/WCDMA**              |    **541.8 ns** |     **14.50 ns** |   **0.80 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-8/WCDMA              |  3,452.7 ns |    318.60 ns |  17.46 ns |  6.37 |    0.03 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-10/ATM**               |    **576.6 ns** |     **48.62 ns** |   **2.67 ns** |  **1.00** |    **0.01** |
-| DataHashFunctionCrc | CRC-10/ATM               |  2,351.0 ns |     84.39 ns |   4.63 ns |  4.08 |    0.02 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-10/CDMA2000**          |    **572.1 ns** |     **20.85 ns** |   **1.14 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-10/CDMA2000          |  2,335.9 ns |     70.81 ns |   3.88 ns |  4.08 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-10/GSM**               |    **574.0 ns** |      **6.48 ns** |   **0.36 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-10/GSM               |  2,329.0 ns |     33.23 ns |   1.82 ns |  4.06 |    0.00 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-11/FLEXRAY**           |    **572.9 ns** |     **37.26 ns** |   **2.04 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-11/FLEXRAY           |  2,345.3 ns |     67.61 ns |   3.71 ns |  4.09 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-12/CDMA2000**          |    **573.4 ns** |     **19.24 ns** |   **1.05 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-12/CDMA2000          |  2,366.5 ns |     54.62 ns |   2.99 ns |  4.13 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-12/DECT**              |    **573.0 ns** |      **5.16 ns** |   **0.28 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-12/DECT              |  2,354.6 ns |     58.44 ns |   3.20 ns |  4.11 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-12/GSM**               |    **572.3 ns** |      **7.91 ns** |   **0.43 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-12/GSM               |  2,357.5 ns |     50.62 ns |   2.77 ns |  4.12 |    0.00 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-12/UMTS**              |    **579.2 ns** |     **11.92 ns** |   **0.65 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-12/UMTS              |  2,366.6 ns |    144.51 ns |   7.92 ns |  4.09 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-13/BBC**               |    **574.9 ns** |     **17.63 ns** |   **0.97 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-13/BBC               |  2,325.0 ns |    140.91 ns |   7.72 ns |  4.04 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-14/DARC**              |    **542.2 ns** |     **29.75 ns** |   **1.63 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-14/DARC              |  3,447.2 ns |    121.96 ns |   6.68 ns |  6.36 |    0.02 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-14/GSM**               |    **575.4 ns** |     **33.93 ns** |   **1.86 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-14/GSM               |  2,392.2 ns |  1,209.62 ns |  66.30 ns |  4.16 |    0.10 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-15/CAN**               |    **574.6 ns** |     **11.51 ns** |   **0.63 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-15/CAN               |  2,353.7 ns |     47.79 ns |   2.62 ns |  4.10 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-15/MPT1327**           |    **575.4 ns** |     **61.32 ns** |   **3.36 ns** |  **1.00** |    **0.01** |
-| DataHashFunctionCrc | CRC-15/MPT1327           |  2,376.7 ns |    226.19 ns |  12.40 ns |  4.13 |    0.03 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/ARC**               |    **542.1 ns** |      **7.09 ns** |   **0.39 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-16/ARC               |  3,506.2 ns |     93.67 ns |   5.13 ns |  6.47 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/CDMA2000**          |    **571.8 ns** |      **3.06 ns** |   **0.17 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-16/CDMA2000          |  2,349.9 ns |    116.95 ns |   6.41 ns |  4.11 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/CMS**               |    **573.4 ns** |     **11.88 ns** |   **0.65 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-16/CMS               |  2,330.2 ns |     47.78 ns |   2.62 ns |  4.06 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/DDS-110**           |    **577.8 ns** |     **84.11 ns** |   **4.61 ns** |  **1.00** |    **0.01** |
-| DataHashFunctionCrc | CRC-16/DDS-110           |  2,333.8 ns |    183.64 ns |  10.07 ns |  4.04 |    0.03 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/DECT-R**            |    **573.7 ns** |     **17.68 ns** |   **0.97 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-16/DECT-R            |  2,345.4 ns |    493.29 ns |  27.04 ns |  4.09 |    0.04 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/DECT-X**            |    **573.7 ns** |     **29.16 ns** |   **1.60 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-16/DECT-X            |  2,384.6 ns |  1,010.97 ns |  55.41 ns |  4.16 |    0.08 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/DNP**               |    **540.8 ns** |     **13.97 ns** |   **0.77 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-16/DNP               |  3,449.2 ns |     11.18 ns |   0.61 ns |  6.38 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/EN-13757**          |    **574.3 ns** |      **3.63 ns** |   **0.20 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-16/EN-13757          |  2,349.6 ns |     19.09 ns |   1.05 ns |  4.09 |    0.00 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/GENIBUS**           |    **573.4 ns** |     **16.06 ns** |   **0.88 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-16/GENIBUS           |  2,348.3 ns |     82.12 ns |   4.50 ns |  4.10 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/GSM**               |    **572.4 ns** |     **12.57 ns** |   **0.69 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-16/GSM               |  2,351.8 ns |     15.06 ns |   0.83 ns |  4.11 |    0.00 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/IBM-3740**          |    **574.4 ns** |      **5.99 ns** |   **0.33 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-16/IBM-3740          |  2,357.2 ns |    162.09 ns |   8.88 ns |  4.10 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/IBM-SDLC**          |    **542.4 ns** |     **15.60 ns** |   **0.86 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-16/IBM-SDLC          |  3,457.3 ns |     54.35 ns |   2.98 ns |  6.37 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/ISO-IEC-14443-3-A** |    **542.0 ns** |      **8.57 ns** |   **0.47 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-16/ISO-IEC-14443-3-A |  3,529.9 ns |    976.60 ns |  53.53 ns |  6.51 |    0.09 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/KERMIT**            |    **540.7 ns** |      **4.38 ns** |   **0.24 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-16/KERMIT            |  3,448.5 ns |    137.37 ns |   7.53 ns |  6.38 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/M17**               |    **573.5 ns** |     **14.17 ns** |   **0.78 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-16/M17               |  2,352.9 ns |     32.27 ns |   1.77 ns |  4.10 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/MAXIM-DOW**         |    **540.9 ns** |     **12.34 ns** |   **0.68 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-16/MAXIM-DOW         |  3,445.9 ns |    172.51 ns |   9.46 ns |  6.37 |    0.02 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/MCRF4XX**           |    **541.6 ns** |      **6.02 ns** |   **0.33 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-16/MCRF4XX           |  3,440.2 ns |     76.60 ns |   4.20 ns |  6.35 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/MODBUS**            |    **544.1 ns** |      **2.78 ns** |   **0.15 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-16/MODBUS            |  3,461.8 ns |     94.50 ns |   5.18 ns |  6.36 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/OPENSAFETY-A**      |    **575.3 ns** |     **20.96 ns** |   **1.15 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-16/OPENSAFETY-A      |  2,353.3 ns |     30.48 ns |   1.67 ns |  4.09 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/OPENSAFETY-B**      |    **572.5 ns** |      **6.95 ns** |   **0.38 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-16/OPENSAFETY-B      |  2,353.9 ns |     40.13 ns |   2.20 ns |  4.11 |    0.00 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/PROFIBUS**          |    **576.1 ns** |     **26.04 ns** |   **1.43 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-16/PROFIBUS          |  2,347.5 ns |    164.43 ns |   9.01 ns |  4.07 |    0.02 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/RIELLO**            |    **551.5 ns** |    **233.52 ns** |  **12.80 ns** |  **1.00** |    **0.03** |
-| DataHashFunctionCrc | CRC-16/RIELLO            |  3,622.7 ns |  1,997.74 ns | 109.50 ns |  6.57 |    0.22 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/SPI-FUJITSU**       |    **577.1 ns** |     **93.79 ns** |   **5.14 ns** |  **1.00** |    **0.01** |
-| DataHashFunctionCrc | CRC-16/SPI-FUJITSU       |  2,289.6 ns |     31.79 ns |   1.74 ns |  3.97 |    0.03 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/T10-DIF**           |    **596.8 ns** |    **661.38 ns** |  **36.25 ns** |  **1.00** |    **0.07** |
-| DataHashFunctionCrc | CRC-16/T10-DIF           |  2,383.1 ns |  1,369.18 ns |  75.05 ns |  4.00 |    0.23 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/TMS37157**          |    **577.0 ns** |     **65.31 ns** |   **3.58 ns** |  **1.00** |    **0.01** |
-| DataHashFunctionCrc | CRC-16/TMS37157          |  3,459.8 ns |     34.43 ns |   1.89 ns |  6.00 |    0.03 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/UMTS**              |    **582.5 ns** |     **74.58 ns** |   **4.09 ns** |  **1.00** |    **0.01** |
-| DataHashFunctionCrc | CRC-16/UMTS              |  2,424.8 ns |  1,354.03 ns |  74.22 ns |  4.16 |    0.11 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/USB**               |    **576.8 ns** |    **368.84 ns** |  **20.22 ns** |  **1.00** |    **0.04** |
-| DataHashFunctionCrc | CRC-16/USB               |  3,466.7 ns |     41.23 ns |   2.26 ns |  6.02 |    0.19 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-16/XMODEM**            |    **582.8 ns** |    **242.52 ns** |  **13.29 ns** |  **1.00** |    **0.03** |
-| DataHashFunctionCrc | CRC-16/XMODEM            |  2,422.8 ns |  1,194.48 ns |  65.47 ns |  4.16 |    0.13 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-17/CAN-FD**            |    **542.2 ns** |     **36.09 ns** |   **1.98 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-17/CAN-FD            |  2,308.6 ns |    206.68 ns |  11.33 ns |  4.26 |    0.02 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-21/CAN-FD**            |    **542.7 ns** |     **12.90 ns** |   **0.71 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-21/CAN-FD            |  2,297.5 ns |    125.49 ns |   6.88 ns |  4.23 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-24/FLEXRAY-A**         |    **544.3 ns** |     **28.81 ns** |   **1.58 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-24/FLEXRAY-A         |  2,355.4 ns |    106.89 ns |   5.86 ns |  4.33 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-24/FLEXRAY-B**         |    **550.0 ns** |    **160.32 ns** |   **8.79 ns** |  **1.00** |    **0.02** |
-| DataHashFunctionCrc | CRC-24/FLEXRAY-B         |  2,341.4 ns |    122.22 ns |   6.70 ns |  4.26 |    0.06 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-24/LTE-A**             |    **543.4 ns** |     **28.22 ns** |   **1.55 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-24/LTE-A             |  2,329.8 ns |    114.70 ns |   6.29 ns |  4.29 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-24/LTE-B**             |    **540.2 ns** |      **8.61 ns** |   **0.47 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-24/LTE-B             |  2,364.8 ns |     94.11 ns |   5.16 ns |  4.38 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-24/OPENPGP**           |    **550.1 ns** |    **306.19 ns** |  **16.78 ns** |  **1.00** |    **0.04** |
-| DataHashFunctionCrc | CRC-24/OPENPGP           |  2,439.5 ns |  1,192.50 ns |  65.36 ns |  4.44 |    0.15 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-24/OS-9**              |    **550.5 ns** |     **74.79 ns** |   **4.10 ns** |  **1.00** |    **0.01** |
-| DataHashFunctionCrc | CRC-24/OS-9              |  2,335.0 ns |    169.74 ns |   9.30 ns |  4.24 |    0.03 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-30/CDMA**              |    **541.4 ns** |     **16.82 ns** |   **0.92 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-30/CDMA              |  2,389.5 ns |  1,219.49 ns |  66.84 ns |  4.41 |    0.11 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-32/AIXM**              |    **558.2 ns** |    **208.17 ns** |  **11.41 ns** |  **1.00** |    **0.02** |
-| DataHashFunctionCrc | CRC-32/AIXM              |  2,514.8 ns |    247.46 ns |  13.56 ns |  4.51 |    0.08 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-32/BZIP2**             |    **549.2 ns** |    **133.79 ns** |   **7.33 ns** |  **1.00** |    **0.02** |
-| DataHashFunctionCrc | CRC-32/BZIP2             |  2,300.7 ns |     89.00 ns |   4.88 ns |  4.19 |    0.05 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-32/CKSUM**             |    **540.8 ns** |     **40.76 ns** |   **2.23 ns** |  **1.00** |    **0.01** |
-| DataHashFunctionCrc | CRC-32/CKSUM             |  2,377.5 ns |  1,986.68 ns | 108.90 ns |  4.40 |    0.18 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-32/ISCSI**             |    **551.3 ns** |    **149.37 ns** |   **8.19 ns** |  **1.00** |    **0.02** |
-| DataHashFunctionCrc | CRC-32/ISCSI             |  3,468.9 ns |     77.28 ns |   4.24 ns |  6.29 |    0.08 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-32/ISO-HDLC**          |    **547.3 ns** |    **259.54 ns** |  **14.23 ns** |  **1.00** |    **0.03** |
-| DataHashFunctionCrc | CRC-32/ISO-HDLC          |  3,494.2 ns |    681.21 ns |  37.34 ns |  6.39 |    0.15 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-32/JAMCRC**            |    **540.6 ns** |      **5.42 ns** |   **0.30 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-32/JAMCRC            |  3,452.8 ns |     87.37 ns |   4.79 ns |  6.39 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-32/MEF**               |    **545.1 ns** |    **128.07 ns** |   **7.02 ns** |  **1.00** |    **0.02** |
-| DataHashFunctionCrc | CRC-32/MEF               |  3,452.8 ns |     32.57 ns |   1.79 ns |  6.34 |    0.07 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-32/MPEG-2**            |    **542.3 ns** |     **32.35 ns** |   **1.77 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-32/MPEG-2            |  2,330.3 ns |     38.63 ns |   2.12 ns |  4.30 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-40/GSM**               |    **588.1 ns** |      **8.13 ns** |   **0.45 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-40/GSM               |  2,354.7 ns |    130.89 ns |   7.17 ns |  4.00 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-64/ECMA-182**          |    **590.1 ns** |     **96.43 ns** |   **5.29 ns** |  **1.00** |    **0.01** |
-| DataHashFunctionCrc | CRC-64/ECMA-182          |  2,291.1 ns |     63.23 ns |   3.47 ns |  3.88 |    0.03 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-64/GO-ISO**            |    **557.8 ns** |      **7.73 ns** |   **0.42 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-64/GO-ISO            |  3,466.8 ns |    125.01 ns |   6.85 ns |  6.22 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-64/NVME**              |    **560.6 ns** |     **11.18 ns** |   **0.61 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-64/NVME              |  3,471.3 ns |     52.51 ns |   2.88 ns |  6.19 |    0.01 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-64/WE**                |    **587.1 ns** |     **15.73 ns** |   **0.86 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-64/WE                |  2,368.4 ns |    562.36 ns |  30.82 ns |  4.03 |    0.05 |
-|                     |                          |             |              |           |       |         |
-| **NullFxCrc**           | **CRC-64/XZ**                |    **560.1 ns** |     **18.90 ns** |   **1.04 ns** |  **1.00** |    **0.00** |
-| DataHashFunctionCrc | CRC-64/XZ                |  3,481.8 ns |    284.44 ns |  15.59 ns |  6.22 |    0.03 |
+| Method           | Algorithm                | Mean         | Error         | StdDev     | Ratio | RatioSD |
+|----------------- |------------------------- |-------------:|--------------:|-----------:|------:|--------:|
+| **NullFxCrc**        | **CRC-1**                    |    **547.08 ns** |    **184.738 ns** |  **10.126 ns** |  **1.00** |    **0.02** |
+| DataHashFunction | CRC-1                    | 17,517.07 ns |  2,295.224 ns | 125.809 ns | 32.03 |    0.55 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-3/GSM**                |    **530.48 ns** |     **61.623 ns** |   **3.378 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-3/GSM                | 18,155.33 ns |    828.093 ns |  45.391 ns | 34.23 |    0.20 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-3/ROHC**               |    **497.20 ns** |     **66.728 ns** |   **3.658 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-3/ROHC               | 15,831.76 ns |  2,948.167 ns | 161.599 ns | 31.84 |    0.35 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-4/G-704**              |    **493.46 ns** |     **29.729 ns** |   **1.630 ns** |  **1.00** |    **0.00** |
+| DataHashFunction | CRC-4/G-704              | 15,966.87 ns |  3,542.143 ns | 194.157 ns | 32.36 |    0.35 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-4/INTERLAKEN**         |    **526.81 ns** |    **107.479 ns** |   **5.891 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-4/INTERLAKEN         | 17,715.80 ns |  1,394.776 ns |  76.452 ns | 33.63 |    0.35 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-5/EPC-C1G2**           |    **542.04 ns** |     **23.975 ns** |   **1.314 ns** |  **1.00** |    **0.00** |
+| DataHashFunction | CRC-5/EPC-C1G2           | 17,801.51 ns |  1,197.639 ns |  65.647 ns | 32.84 |    0.13 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-5/G-704**              |    **497.88 ns** |     **34.563 ns** |   **1.895 ns** |  **1.00** |    **0.00** |
+| DataHashFunction | CRC-5/G-704              | 16,221.89 ns |  4,201.652 ns | 230.307 ns | 32.58 |    0.41 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-5/USB**                |    **494.88 ns** |     **47.602 ns** |   **2.609 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-5/USB                | 15,883.98 ns |    974.292 ns |  53.404 ns | 32.10 |    0.17 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-6/CDMA2000-A**         |    **533.55 ns** |     **44.421 ns** |   **2.435 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-6/CDMA2000-A         | 17,986.67 ns |  2,537.748 ns | 139.103 ns | 33.71 |    0.26 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-6/CDMA2000-B**         |    **529.11 ns** |     **92.664 ns** |   **5.079 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-6/CDMA2000-B         | 17,866.79 ns |  4,702.480 ns | 257.759 ns | 33.77 |    0.51 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-6/DARC**               |    **497.88 ns** |     **34.114 ns** |   **1.870 ns** |  **1.00** |    **0.00** |
+| DataHashFunction | CRC-6/DARC               | 16,099.51 ns |  3,593.173 ns | 196.954 ns | 32.34 |    0.36 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-6/G-704**              |    **485.09 ns** |     **36.511 ns** |   **2.001 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-6/G-704              | 15,651.93 ns |  1,098.323 ns |  60.203 ns | 32.27 |    0.16 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-6/GSM**                |    **568.84 ns** |    **754.783 ns** |  **41.372 ns** |  **1.00** |    **0.09** |
+| DataHashFunction | CRC-6/GSM                | 17,928.25 ns |  6,872.660 ns | 376.714 ns | 31.62 |    2.01 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-7/MMC**                |    **544.91 ns** |     **90.709 ns** |   **4.972 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-7/MMC                | 17,635.69 ns |  2,356.011 ns | 129.141 ns | 32.37 |    0.33 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-8/AUTOSAR**            |    **522.58 ns** |    **139.623 ns** |   **7.653 ns** |  **1.00** |    **0.02** |
+| DataHashFunction | CRC-8/AUTOSAR            |  2,180.35 ns |  1,155.660 ns |  63.346 ns |  4.17 |    0.12 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-8/BLUETOOTH**          |    **487.28 ns** |    **349.421 ns** |  **19.153 ns** |  **1.00** |    **0.05** |
+| DataHashFunction | CRC-8/BLUETOOTH          |  3,524.06 ns |    165.611 ns |   9.078 ns |  7.24 |    0.24 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-8/CDMA2000**           |    **525.17 ns** |    **126.794 ns** |   **6.950 ns** |  **1.00** |    **0.02** |
+| DataHashFunction | CRC-8/CDMA2000           |  2,251.14 ns |    412.866 ns |  22.631 ns |  4.29 |    0.06 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-8/DARC**               |    **486.14 ns** |    **112.563 ns** |   **6.170 ns** |  **1.00** |    **0.02** |
+| DataHashFunction | CRC-8/DARC               |  3,551.12 ns |    256.932 ns |  14.083 ns |  7.31 |    0.08 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-8/DVB-S2**             |    **560.04 ns** |    **158.801 ns** |   **8.704 ns** |  **1.00** |    **0.02** |
+| DataHashFunction | CRC-8/DVB-S2             |  2,356.26 ns |    339.905 ns |  18.631 ns |  4.21 |    0.06 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-8/GSM-A**              |    **566.31 ns** |    **294.451 ns** |  **16.140 ns** |  **1.00** |    **0.04** |
+| DataHashFunction | CRC-8/GSM-A              |  2,356.49 ns |    330.333 ns |  18.107 ns |  4.16 |    0.11 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-8/GSM-B**              |    **568.06 ns** |     **79.522 ns** |   **4.359 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-8/GSM-B              |  2,403.98 ns |  1,060.455 ns |  58.127 ns |  4.23 |    0.09 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-8/HITAG**              |    **627.86 ns** |    **713.080 ns** |  **39.086 ns** |  **1.00** |    **0.08** |
+| DataHashFunction | CRC-8/HITAG              |  2,378.47 ns |  1,813.478 ns |  99.403 ns |  3.80 |    0.25 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-8/I-432-1**            |    **599.14 ns** |    **972.054 ns** |  **53.282 ns** |  **1.01** |    **0.11** |
+| DataHashFunction | CRC-8/I-432-1            |  2,292.69 ns |    382.976 ns |  20.992 ns |  3.85 |    0.31 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-8/I-CODE**             |    **540.85 ns** |    **193.222 ns** |  **10.591 ns** |  **1.00** |    **0.02** |
+| DataHashFunction | CRC-8/I-CODE             |  2,289.27 ns |    248.352 ns |  13.613 ns |  4.23 |    0.07 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-8/LTE**                |    **553.24 ns** |     **72.528 ns** |   **3.976 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-8/LTE                |  2,360.68 ns |    629.176 ns |  34.487 ns |  4.27 |    0.06 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-8/MAXIM-DOW**          |    **506.00 ns** |    **180.468 ns** |   **9.892 ns** |  **1.00** |    **0.02** |
+| DataHashFunction | CRC-8/MAXIM-DOW          |  3,604.40 ns |    597.007 ns |  32.724 ns |  7.13 |    0.13 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-8/MIFARE-MAD**         |    **541.10 ns** |    **217.579 ns** |  **11.926 ns** |  **1.00** |    **0.03** |
+| DataHashFunction | CRC-8/MIFARE-MAD         |  2,231.47 ns |    528.567 ns |  28.973 ns |  4.13 |    0.09 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-8/NRSC-5**             |    **563.48 ns** |    **380.762 ns** |  **20.871 ns** |  **1.00** |    **0.05** |
+| DataHashFunction | CRC-8/NRSC-5             |  2,273.64 ns |    428.012 ns |  23.461 ns |  4.04 |    0.13 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-8/OPENSAFETY**         |    **538.33 ns** |    **529.743 ns** |  **29.037 ns** |  **1.00** |    **0.07** |
+| DataHashFunction | CRC-8/OPENSAFETY         |  2,331.73 ns |    475.158 ns |  26.045 ns |  4.34 |    0.20 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-8/ROHC**               |    **527.57 ns** |    **752.856 ns** |  **41.267 ns** |  **1.00** |    **0.09** |
+| DataHashFunction | CRC-8/ROHC               |  3,504.63 ns |    739.911 ns |  40.557 ns |  6.67 |    0.44 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-8/SAE-J1850**          |    **550.74 ns** |    **425.730 ns** |  **23.336 ns** |  **1.00** |    **0.05** |
+| DataHashFunction | CRC-8/SAE-J1850          |  2,296.74 ns |    888.049 ns |  48.677 ns |  4.18 |    0.17 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-8/SMBUS**              |    **585.66 ns** |    **214.567 ns** |  **11.761 ns** |  **1.00** |    **0.02** |
+| DataHashFunction | CRC-8/SMBUS              |  2,367.65 ns |    798.642 ns |  43.776 ns |  4.04 |    0.10 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-8/TECH-3250**          |    **518.84 ns** |    **374.560 ns** |  **20.531 ns** |  **1.00** |    **0.05** |
+| DataHashFunction | CRC-8/TECH-3250          |  3,622.84 ns |    502.104 ns |  27.522 ns |  6.99 |    0.24 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-8/WCDMA**              |    **532.36 ns** |     **98.088 ns** |   **5.377 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-8/WCDMA              |  3,694.63 ns |    736.280 ns |  40.358 ns |  6.94 |    0.09 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-10/ATM**               |    **572.26 ns** |    **476.180 ns** |  **26.101 ns** |  **1.00** |    **0.06** |
+| DataHashFunction | CRC-10/ATM               |  2,397.90 ns |    216.834 ns |  11.885 ns |  4.20 |    0.17 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-10/CDMA2000**          |    **557.62 ns** |    **275.328 ns** |  **15.092 ns** |  **1.00** |    **0.03** |
+| DataHashFunction | CRC-10/CDMA2000          |  2,789.23 ns |  2,834.181 ns | 155.351 ns |  5.00 |    0.27 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-10/GSM**               |    **602.01 ns** |    **778.589 ns** |  **42.677 ns** |  **1.00** |    **0.09** |
+| DataHashFunction | CRC-10/GSM               |  2,349.27 ns |    139.335 ns |   7.637 ns |  3.92 |    0.25 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-11/FLEXRAY**           |    **587.71 ns** |    **853.981 ns** |  **46.810 ns** |  **1.00** |    **0.10** |
+| DataHashFunction | CRC-11/FLEXRAY           |  2,359.81 ns |    737.331 ns |  40.416 ns |  4.03 |    0.27 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-12/CDMA2000**          |    **546.08 ns** |    **362.761 ns** |  **19.884 ns** |  **1.00** |    **0.04** |
+| DataHashFunction | CRC-12/CDMA2000          |  2,370.83 ns |    533.343 ns |  29.234 ns |  4.35 |    0.14 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-12/DECT**              |    **527.34 ns** |     **36.416 ns** |   **1.996 ns** |  **1.00** |    **0.00** |
+| DataHashFunction | CRC-12/DECT              |  2,340.62 ns |    624.996 ns |  34.258 ns |  4.44 |    0.06 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-12/GSM**               |    **535.88 ns** |    **302.062 ns** |  **16.557 ns** |  **1.00** |    **0.04** |
+| DataHashFunction | CRC-12/GSM               |  2,418.08 ns |  3,134.613 ns | 171.819 ns |  4.52 |    0.30 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-12/UMTS**              |    **532.10 ns** |     **25.301 ns** |   **1.387 ns** |  **1.00** |    **0.00** |
+| DataHashFunction | CRC-12/UMTS              |  2,340.48 ns |    325.892 ns |  17.863 ns |  4.40 |    0.03 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-13/BBC**               |    **535.00 ns** |     **20.073 ns** |   **1.100 ns** |  **1.00** |    **0.00** |
+| DataHashFunction | CRC-13/BBC               |  2,300.28 ns |    457.268 ns |  25.064 ns |  4.30 |    0.04 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-14/DARC**              |    **493.50 ns** |     **58.682 ns** |   **3.217 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-14/DARC              |  3,451.07 ns |    505.477 ns |  27.707 ns |  6.99 |    0.06 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-14/GSM**               |    **530.02 ns** |    **252.007 ns** |  **13.813 ns** |  **1.00** |    **0.03** |
+| DataHashFunction | CRC-14/GSM               |  2,276.73 ns |    259.383 ns |  14.218 ns |  4.30 |    0.10 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-15/CAN**               |    **536.77 ns** |     **30.648 ns** |   **1.680 ns** |  **1.00** |    **0.00** |
+| DataHashFunction | CRC-15/CAN               |  2,359.54 ns |  1,062.111 ns |  58.218 ns |  4.40 |    0.09 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-15/MPT1327**           |    **561.41 ns** |    **426.103 ns** |  **23.356 ns** |  **1.00** |    **0.05** |
+| DataHashFunction | CRC-15/MPT1327           |  2,285.61 ns |    271.629 ns |  14.889 ns |  4.08 |    0.15 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/ARC**               |    **516.29 ns** |    **425.734 ns** |  **23.336 ns** |  **1.00** |    **0.05** |
+| DataHashFunction | CRC-16/ARC               |  3,592.83 ns |    123.585 ns |   6.774 ns |  6.97 |    0.27 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/CDMA2000**          |    **540.70 ns** |    **245.957 ns** |  **13.482 ns** |  **1.00** |    **0.03** |
+| DataHashFunction | CRC-16/CDMA2000          |  2,322.40 ns |    168.606 ns |   9.242 ns |  4.30 |    0.09 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/CMS**               |    **543.25 ns** |     **42.211 ns** |   **2.314 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-16/CMS               |  2,300.71 ns |    447.000 ns |  24.502 ns |  4.24 |    0.04 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/DDS-110**           |    **539.90 ns** |    **240.774 ns** |  **13.198 ns** |  **1.00** |    **0.03** |
+| DataHashFunction | CRC-16/DDS-110           |  2,310.07 ns |    300.948 ns |  16.496 ns |  4.28 |    0.09 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/DECT-R**            |    **543.34 ns** |     **60.242 ns** |   **3.302 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-16/DECT-R            |  2,304.12 ns |    193.086 ns |  10.584 ns |  4.24 |    0.03 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/DECT-X**            |    **530.58 ns** |     **26.502 ns** |   **1.453 ns** |  **1.00** |    **0.00** |
+| DataHashFunction | CRC-16/DECT-X            |  2,301.96 ns |    166.097 ns |   9.104 ns |  4.34 |    0.02 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/DNP**               |    **502.14 ns** |    **125.982 ns** |   **6.905 ns** |  **1.00** |    **0.02** |
+| DataHashFunction | CRC-16/DNP               |  3,518.94 ns |     28.024 ns |   1.536 ns |  7.01 |    0.08 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/EN-13757**          |    **532.41 ns** |    **100.924 ns** |   **5.532 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-16/EN-13757          |  2,266.80 ns |    419.230 ns |  22.979 ns |  4.26 |    0.05 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/GENIBUS**           |    **535.39 ns** |    **253.336 ns** |  **13.886 ns** |  **1.00** |    **0.03** |
+| DataHashFunction | CRC-16/GENIBUS           |  2,270.20 ns |    334.446 ns |  18.332 ns |  4.24 |    0.10 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/GSM**               |    **556.35 ns** |    **136.919 ns** |   **7.505 ns** |  **1.00** |    **0.02** |
+| DataHashFunction | CRC-16/GSM               |  2,278.53 ns |  1,065.304 ns |  58.393 ns |  4.10 |    0.10 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/IBM-3740**          |    **527.70 ns** |    **267.519 ns** |  **14.664 ns** |  **1.00** |    **0.03** |
+| DataHashFunction | CRC-16/IBM-3740          |  2,259.43 ns |    648.447 ns |  35.544 ns |  4.28 |    0.12 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/IBM-SDLC**          |    **500.59 ns** |    **152.272 ns** |   **8.347 ns** |  **1.00** |    **0.02** |
+| DataHashFunction | CRC-16/IBM-SDLC          |  3,464.57 ns |    327.949 ns |  17.976 ns |  6.92 |    0.10 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/ISO-IEC-14443-3-A** |    **495.62 ns** |     **37.018 ns** |   **2.029 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-16/ISO-IEC-14443-3-A |  3,942.64 ns | 12,193.836 ns | 668.385 ns |  7.96 |    1.17 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/KERMIT**            |    **504.04 ns** |     **49.867 ns** |   **2.733 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-16/KERMIT            |  3,547.74 ns |    481.601 ns |  26.398 ns |  7.04 |    0.06 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/M17**               |    **525.28 ns** |     **40.519 ns** |   **2.221 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-16/M17               |  2,275.43 ns |    289.105 ns |  15.847 ns |  4.33 |    0.03 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/MAXIM-DOW**         |    **504.62 ns** |    **126.722 ns** |   **6.946 ns** |  **1.00** |    **0.02** |
+| DataHashFunction | CRC-16/MAXIM-DOW         |  3,510.15 ns |    165.006 ns |   9.045 ns |  6.96 |    0.08 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/MCRF4XX**           |    **504.89 ns** |    **208.039 ns** |  **11.403 ns** |  **1.00** |    **0.03** |
+| DataHashFunction | CRC-16/MCRF4XX           |  3,475.48 ns |    445.608 ns |  24.425 ns |  6.89 |    0.14 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/MODBUS**            |    **500.18 ns** |     **40.543 ns** |   **2.222 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-16/MODBUS            |  3,413.45 ns |    847.862 ns |  46.474 ns |  6.82 |    0.08 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/OPENSAFETY-A**      |    **535.13 ns** |    **318.866 ns** |  **17.478 ns** |  **1.00** |    **0.04** |
+| DataHashFunction | CRC-16/OPENSAFETY-A      |  2,283.72 ns |    529.350 ns |  29.015 ns |  4.27 |    0.13 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/OPENSAFETY-B**      |    **526.80 ns** |    **146.002 ns** |   **8.003 ns** |  **1.00** |    **0.02** |
+| DataHashFunction | CRC-16/OPENSAFETY-B      |  2,290.15 ns |    555.641 ns |  30.457 ns |  4.35 |    0.08 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/PROFIBUS**          |    **540.27 ns** |    **285.851 ns** |  **15.668 ns** |  **1.00** |    **0.04** |
+| DataHashFunction | CRC-16/PROFIBUS          |  2,265.05 ns |    369.554 ns |  20.256 ns |  4.19 |    0.11 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/RIELLO**            |    **507.17 ns** |    **458.017 ns** |  **25.105 ns** |  **1.00** |    **0.06** |
+| DataHashFunction | CRC-16/RIELLO            |  3,462.96 ns |    610.300 ns |  33.453 ns |  6.84 |    0.29 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/SPI-FUJITSU**       |    **531.78 ns** |    **438.893 ns** |  **24.057 ns** |  **1.00** |    **0.05** |
+| DataHashFunction | CRC-16/SPI-FUJITSU       |  2,326.52 ns |  1,210.950 ns |  66.376 ns |  4.38 |    0.20 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/T10-DIF**           |    **533.98 ns** |     **56.736 ns** |   **3.110 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-16/T10-DIF           |  2,323.88 ns |    448.208 ns |  24.568 ns |  4.35 |    0.05 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/TMS37157**          |    **499.69 ns** |     **32.084 ns** |   **1.759 ns** |  **1.00** |    **0.00** |
+| DataHashFunction | CRC-16/TMS37157          |  3,542.07 ns |  1,321.006 ns |  72.409 ns |  7.09 |    0.13 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/UMTS**              |    **519.43 ns** |     **75.594 ns** |   **4.144 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-16/UMTS              |  2,280.45 ns |    762.793 ns |  41.811 ns |  4.39 |    0.08 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/USB**               |    **499.47 ns** |    **391.317 ns** |  **21.449 ns** |  **1.00** |    **0.05** |
+| DataHashFunction | CRC-16/USB               |  3,596.12 ns |  2,969.871 ns | 162.789 ns |  7.21 |    0.39 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/XMODEM**            |    **527.09 ns** |     **99.584 ns** |   **5.459 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-16/XMODEM            |  2,290.39 ns |    336.558 ns |  18.448 ns |  4.35 |    0.05 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-17/CAN-FD**            |    **507.96 ns** |    **283.735 ns** |  **15.552 ns** |  **1.00** |    **0.04** |
+| DataHashFunction | CRC-17/CAN-FD            |  2,315.88 ns |    214.760 ns |  11.772 ns |  4.56 |    0.12 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-21/CAN-FD**            |    **513.16 ns** |    **177.941 ns** |   **9.754 ns** |  **1.00** |    **0.02** |
+| DataHashFunction | CRC-21/CAN-FD            |  2,271.48 ns |    669.131 ns |  36.677 ns |  4.43 |    0.10 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-24/FLEXRAY-A**         |    **490.34 ns** |     **43.840 ns** |   **2.403 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-24/FLEXRAY-A         |  2,247.17 ns |    183.109 ns |  10.037 ns |  4.58 |    0.03 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-24/FLEXRAY-B**         |    **510.82 ns** |    **321.605 ns** |  **17.628 ns** |  **1.00** |    **0.04** |
+| DataHashFunction | CRC-24/FLEXRAY-B         |  2,287.14 ns |    289.749 ns |  15.882 ns |  4.48 |    0.13 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-24/LTE-A**             |    **510.26 ns** |     **68.003 ns** |   **3.727 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-24/LTE-A             |  2,371.48 ns |  1,012.323 ns |  55.489 ns |  4.65 |    0.10 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-24/LTE-B**             |    **508.94 ns** |     **46.245 ns** |   **2.535 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-24/LTE-B             |  2,221.45 ns |    611.771 ns |  33.533 ns |  4.36 |    0.06 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-24/OPENPGP**           |    **503.16 ns** |    **215.765 ns** |  **11.827 ns** |  **1.00** |    **0.03** |
+| DataHashFunction | CRC-24/OPENPGP           |  2,253.83 ns |    182.979 ns |  10.030 ns |  4.48 |    0.09 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-24/OS-9**              |    **496.12 ns** |     **78.033 ns** |   **4.277 ns** |  **1.00** |    **0.01** |
+| DataHashFunction | CRC-24/OS-9              |  2,289.43 ns |  1,164.232 ns |  63.815 ns |  4.61 |    0.12 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-30/CDMA**              |    **529.48 ns** |    **602.441 ns** |  **33.022 ns** |  **1.00** |    **0.08** |
+| DataHashFunction | CRC-30/CDMA              |  2,248.58 ns |    218.090 ns |  11.954 ns |  4.26 |    0.24 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-32/AIXM**              |    **499.44 ns** |     **75.337 ns** |   **4.129 ns** |  **1.00** |    **0.01** |
+| SystemIoHashing  | CRC-32/AIXM              |     69.31 ns |      7.071 ns |   0.388 ns |  0.14 |    0.00 |
+| DataHashFunction | CRC-32/AIXM              |  2,288.44 ns |    709.573 ns |  38.894 ns |  4.58 |    0.07 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-32/BZIP2**             |    **504.69 ns** |    **189.742 ns** |  **10.400 ns** |  **1.00** |    **0.03** |
+| SystemIoHashing  | CRC-32/BZIP2             |     69.10 ns |     10.501 ns |   0.576 ns |  0.14 |    0.00 |
+| DataHashFunction | CRC-32/BZIP2             |  2,228.64 ns |    253.533 ns |  13.897 ns |  4.42 |    0.08 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-32/CKSUM**             |    **493.06 ns** |     **54.043 ns** |   **2.962 ns** |  **1.00** |    **0.01** |
+| SystemIoHashing  | CRC-32/CKSUM             |     69.78 ns |     46.519 ns |   2.550 ns |  0.14 |    0.00 |
+| DataHashFunction | CRC-32/CKSUM             |  2,243.18 ns |    218.414 ns |  11.972 ns |  4.55 |    0.03 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-32/ISCSI**             |    **488.47 ns** |     **49.396 ns** |   **2.708 ns** |  **1.00** |    **0.01** |
+| SystemIoHashing  | CRC-32/ISCSI             |     70.46 ns |     50.097 ns |   2.746 ns |  0.14 |    0.00 |
+| DataHashFunction | CRC-32/ISCSI             |  3,451.86 ns |    488.320 ns |  26.766 ns |  7.07 |    0.06 |
+| Crc32Net         | CRC-32/ISCSI             |     37.46 ns |      8.481 ns |   0.465 ns |  0.08 |    0.00 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-32/ISO-HDLC**          |    **491.19 ns** |    **115.035 ns** |   **6.305 ns** |  **1.00** |    **0.02** |
+| SystemIoHashing  | CRC-32/ISO-HDLC          |     72.00 ns |    141.635 ns |   7.763 ns |  0.15 |    0.01 |
+| DataHashFunction | CRC-32/ISO-HDLC          |  3,449.76 ns |    398.877 ns |  21.864 ns |  7.02 |    0.09 |
+| Crc32Net         | CRC-32/ISO-HDLC          |     67.01 ns |      4.364 ns |   0.239 ns |  0.14 |    0.00 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-32/JAMCRC**            |    **500.48 ns** |    **239.711 ns** |  **13.139 ns** |  **1.00** |    **0.03** |
+| SystemIoHashing  | CRC-32/JAMCRC            |     69.83 ns |     38.292 ns |   2.099 ns |  0.14 |    0.00 |
+| DataHashFunction | CRC-32/JAMCRC            |  3,470.46 ns |    543.108 ns |  29.770 ns |  6.94 |    0.16 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-32/MEF**               |    **512.58 ns** |    **577.385 ns** |  **31.648 ns** |  **1.00** |    **0.07** |
+| SystemIoHashing  | CRC-32/MEF               |     69.73 ns |     19.004 ns |   1.042 ns |  0.14 |    0.01 |
+| DataHashFunction | CRC-32/MEF               |  3,529.81 ns |     94.033 ns |   5.154 ns |  6.90 |    0.36 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-32/MPEG-2**            |    **496.57 ns** |     **38.925 ns** |   **2.134 ns** |  **1.00** |    **0.01** |
+| SystemIoHashing  | CRC-32/MPEG-2            |     68.46 ns |      1.986 ns |   0.109 ns |  0.14 |    0.00 |
+| DataHashFunction | CRC-32/MPEG-2            |  2,232.11 ns |    538.039 ns |  29.492 ns |  4.50 |    0.05 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-40/GSM**               |    **540.02 ns** |     **37.850 ns** |   **2.075 ns** |  **1.00** |    **0.00** |
+| DataHashFunction | CRC-40/GSM               |  2,259.94 ns |    486.917 ns |  26.690 ns |  4.18 |    0.05 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-64/ECMA-182**          |    **536.50 ns** |    **179.317 ns** |   **9.829 ns** |  **1.00** |    **0.02** |
+| SystemIoHashing  | CRC-64/ECMA-182          |     68.31 ns |     14.377 ns |   0.788 ns |  0.13 |    0.00 |
+| DataHashFunction | CRC-64/ECMA-182          |  2,239.20 ns |     69.706 ns |   3.821 ns |  4.17 |    0.07 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-64/GO-ISO**            |    **498.60 ns** |     **39.415 ns** |   **2.160 ns** |  **1.00** |    **0.01** |
+| SystemIoHashing  | CRC-64/GO-ISO            |     67.66 ns |      6.552 ns |   0.359 ns |  0.14 |    0.00 |
+| DataHashFunction | CRC-64/GO-ISO            |  3,519.50 ns |    430.313 ns |  23.587 ns |  7.06 |    0.05 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-64/NVME**              |    **537.43 ns** |    **613.471 ns** |  **33.626 ns** |  **1.00** |    **0.08** |
+| SystemIoHashing  | CRC-64/NVME              |     70.78 ns |     46.871 ns |   2.569 ns |  0.13 |    0.01 |
+| DataHashFunction | CRC-64/NVME              |  3,505.19 ns |    439.985 ns |  24.117 ns |  6.54 |    0.36 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-64/WE**                |    **540.42 ns** |    **144.744 ns** |   **7.934 ns** |  **1.00** |    **0.02** |
+| SystemIoHashing  | CRC-64/WE                |     70.37 ns |     47.642 ns |   2.611 ns |  0.13 |    0.00 |
+| DataHashFunction | CRC-64/WE                |  2,261.25 ns |    727.977 ns |  39.903 ns |  4.18 |    0.08 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-64/XZ**                |    **505.04 ns** |    **221.420 ns** |  **12.137 ns** |  **1.00** |    **0.03** |
+| SystemIoHashing  | CRC-64/XZ                |     70.37 ns |     20.637 ns |   1.131 ns |  0.14 |    0.00 |
+| DataHashFunction | CRC-64/XZ                |  3,468.03 ns |  1,650.142 ns |  90.450 ns |  6.87 |    0.21 |
+|                  |                          |              |               |            |       |         |
+| **NullFxCrc**        | **CRC-16/MASSA-K**           |    **535.42 ns** |    **166.138 ns** |   **9.107 ns** |  **1.00** |    **0.02** |
 
 ```
 
-BenchmarkDotNet v0.15.8, macOS 27.2.1 (26B131) [Darwin 27.2.0]
-Apple M3 Pro, 1 CPU, 12 logical and 12 physical cores
-.NET SDK 10.0.405
-  [Host]   : .NET 10.0.16 (10.0.16, 10.0.1626.57010), Arm64 RyuJIT armv8.0-a
-  ShortRun : .NET 10.0.16 (10.0.16, 10.0.1626.57010), Arm64 RyuJIT armv8.0-a
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.26100.33828/24H2/2024Update/HudsonValley) (Hyper-V)
+AMD EPYC 9V45 2.60GHz, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 11.0.100
+  [Host]   : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+  ShortRun : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3  
 
 ```
-| Method                 | ArraySize | Mean          | Error       | StdDev     |
-|----------------------- |---------- |--------------:|------------:|-----------:|
-| **NullFxCrc8**             | **10**        |     **2.6064 ns** |   **0.2805 ns** |  **0.0154 ns** |
-| NullFxCrc16            | 10        |     3.7520 ns |   0.2931 ns |  0.0161 ns |
-| NullFxCrc32            | 10        |     3.9660 ns |   0.2655 ns |  0.0146 ns |
-| DataHashFunctionCrc8   | 10        |    41.4768 ns |   0.4609 ns |  0.0253 ns |
-| DataHashFunctionCrc16  | 10        |    52.3414 ns |   6.3595 ns |  0.3486 ns |
-| DataHashFunctionCrc32  | 10        |    58.3150 ns |   6.6422 ns |  0.3641 ns |
-| SystemIoHashingCrc32   | 10        |     0.4983 ns |   0.1007 ns |  0.0055 ns |
-| Crc32NetCrc32          | 10        |     7.5291 ns |   1.3294 ns |  0.0729 ns |
-| NullFxCrc32C           | 10        |     3.8969 ns |   0.1877 ns |  0.0103 ns |
-| DataHashFunctionCrc32C | 10        |    56.4553 ns |   4.1916 ns |  0.2298 ns |
-| Crc32NetCrc32C         | 10        |     7.5761 ns |   1.0941 ns |  0.0600 ns |
-| NullFxCrc64            | 10        |     3.8763 ns |   0.7755 ns |  0.0425 ns |
-| DataHashFunctionCrc64  | 10        |    42.1275 ns |   0.9495 ns |  0.0520 ns |
-| SystemIoHashingCrc64   | 10        |     4.7870 ns |   0.5461 ns |  0.0299 ns |
-| NullFxCrc16MassaK      | 10        |     3.4704 ns |   0.3085 ns |  0.0169 ns |
-| **NullFxCrc8**             | **100**       |    **47.5094 ns** |   **1.8502 ns** |  **0.1014 ns** |
-| NullFxCrc16            | 100       |    50.7818 ns |   5.1613 ns |  0.2829 ns |
-| NullFxCrc32            | 100       |    51.1556 ns |   3.0322 ns |  0.1662 ns |
-| DataHashFunctionCrc8   | 100       |   243.2650 ns |  16.9999 ns |  0.9318 ns |
-| DataHashFunctionCrc16  | 100       |   348.7679 ns |   4.4017 ns |  0.2413 ns |
-| DataHashFunctionCrc32  | 100       |   357.1391 ns |  38.6113 ns |  2.1164 ns |
-| SystemIoHashingCrc32   | 100       |     5.0426 ns |   2.1025 ns |  0.1152 ns |
-| Crc32NetCrc32          | 100       |    32.7101 ns |   2.2033 ns |  0.1208 ns |
-| NullFxCrc32C           | 100       |    51.1778 ns |   8.7844 ns |  0.4815 ns |
-| DataHashFunctionCrc32C | 100       |   373.3841 ns | 137.5457 ns |  7.5393 ns |
-| Crc32NetCrc32C         | 100       |    33.2093 ns |  17.4664 ns |  0.9574 ns |
-| NullFxCrc64            | 100       |    53.4672 ns |  16.7542 ns |  0.9184 ns |
-| DataHashFunctionCrc64  | 100       |   242.3873 ns |  14.1766 ns |  0.7771 ns |
-| SystemIoHashingCrc64   | 100       |     5.7789 ns |   0.1886 ns |  0.0103 ns |
-| NullFxCrc16MassaK      | 100       |    49.8277 ns |  12.0580 ns |  0.6609 ns |
-| **NullFxCrc8**             | **1000**      |   **553.4614 ns** |   **5.9326 ns** |  **0.3252 ns** |
-| NullFxCrc16            | 1000      |   538.6863 ns | 347.6473 ns | 19.0557 ns |
-| NullFxCrc32            | 1000      |   532.8379 ns | 196.5571 ns | 10.7740 ns |
-| DataHashFunctionCrc8   | 1000      | 2,242.9564 ns | 138.6641 ns |  7.6006 ns |
-| DataHashFunctionCrc16  | 1000      | 3,390.0915 ns | 540.6276 ns | 29.6336 ns |
-| DataHashFunctionCrc32  | 1000      | 3,387.0397 ns | 130.3030 ns |  7.1423 ns |
-| SystemIoHashingCrc32   | 1000      |    21.5860 ns |   2.1910 ns |  0.1201 ns |
-| Crc32NetCrc32          | 1000      |   269.6244 ns |   2.6257 ns |  0.1439 ns |
-| NullFxCrc32C           | 1000      |   527.0763 ns |   1.3437 ns |  0.0737 ns |
-| DataHashFunctionCrc32C | 1000      | 3,383.8409 ns | 100.5039 ns |  5.5090 ns |
-| Crc32NetCrc32C         | 1000      |   270.4910 ns |   2.6980 ns |  0.1479 ns |
-| NullFxCrc64            | 1000      |   570.9569 ns |   4.4765 ns |  0.2454 ns |
-| DataHashFunctionCrc64  | 1000      | 2,291.6312 ns |  67.2560 ns |  3.6865 ns |
-| SystemIoHashingCrc64   | 1000      |    35.4602 ns |   5.0462 ns |  0.2766 ns |
-| NullFxCrc16MassaK      | 1000      |   560.4635 ns |  24.5492 ns |  1.3456 ns |
+| Method                 | ArraySize | Mean         | Error       | StdDev     |
+|----------------------- |---------- |-------------:|------------:|-----------:|
+| **NullFxCrc8**             | **10**        |     **4.333 ns** |   **1.2299 ns** |  **0.0674 ns** |
+| NullFxCrc16            | 10        |     7.810 ns |   9.1654 ns |  0.5024 ns |
+| NullFxCrc32            | 10        |     7.404 ns |   4.7140 ns |  0.2584 ns |
+| DataHashFunctionCrc8   | 10        |    42.335 ns |   4.2144 ns |  0.2310 ns |
+| DataHashFunctionCrc16  | 10        |    62.463 ns |  43.1410 ns |  2.3647 ns |
+| DataHashFunctionCrc32  | 10        |    65.348 ns |  18.6039 ns |  1.0197 ns |
+| SystemIoHashingCrc32   | 10        |     8.235 ns |   0.9175 ns |  0.0503 ns |
+| Crc32NetCrc32          | 10        |     5.240 ns |   0.7573 ns |  0.0415 ns |
+| NullFxCrc32C           | 10        |     7.553 ns |   7.1869 ns |  0.3939 ns |
+| DataHashFunctionCrc32C | 10        |    64.087 ns |   2.2863 ns |  0.1253 ns |
+| Crc32NetCrc32C         | 10        |     1.744 ns |   1.0228 ns |  0.0561 ns |
+| NullFxCrc64            | 10        |     7.414 ns |   7.8298 ns |  0.4292 ns |
+| DataHashFunctionCrc64  | 10        |    43.574 ns |   6.7975 ns |  0.3726 ns |
+| SystemIoHashingCrc64   | 10        |     8.103 ns |   1.7886 ns |  0.0980 ns |
+| NullFxCrc16MassaK      | 10        |     6.513 ns |   3.2514 ns |  0.1782 ns |
+| **NullFxCrc8**             | **100**       |    **49.231 ns** |  **30.3012 ns** |  **1.6609 ns** |
+| NullFxCrc16            | 100       |    49.380 ns |  15.2439 ns |  0.8356 ns |
+| NullFxCrc32            | 100       |    47.408 ns |  11.7346 ns |  0.6432 ns |
+| DataHashFunctionCrc8   | 100       |   241.241 ns |  34.1286 ns |  1.8707 ns |
+| DataHashFunctionCrc16  | 100       |   363.126 ns |  30.3672 ns |  1.6645 ns |
+| DataHashFunctionCrc32  | 100       |   389.882 ns | 480.3517 ns | 26.3297 ns |
+| SystemIoHashingCrc32   | 100       |    10.844 ns |   1.1831 ns |  0.0648 ns |
+| Crc32NetCrc32          | 100       |     8.434 ns |   0.3400 ns |  0.0186 ns |
+| NullFxCrc32C           | 100       |    49.782 ns |  13.4332 ns |  0.7363 ns |
+| DataHashFunctionCrc32C | 100       |   367.882 ns |  67.9483 ns |  3.7245 ns |
+| Crc32NetCrc32C         | 100       |     5.734 ns |   0.4711 ns |  0.0258 ns |
+| NullFxCrc64            | 100       |    53.058 ns |  15.4835 ns |  0.8487 ns |
+| DataHashFunctionCrc64  | 100       |   243.006 ns |  12.4981 ns |  0.6851 ns |
+| SystemIoHashingCrc64   | 100       |    10.515 ns |   3.2142 ns |  0.1762 ns |
+| NullFxCrc16MassaK      | 100       |    51.496 ns |   4.2006 ns |  0.2303 ns |
+| **NullFxCrc8**             | **1000**      |   **523.292 ns** |  **61.8612 ns** |  **3.3908 ns** |
+| NullFxCrc16            | 1000      |   491.920 ns |  64.8804 ns |  3.5563 ns |
+| NullFxCrc32            | 1000      |   504.357 ns | 244.5160 ns | 13.4027 ns |
+| DataHashFunctionCrc8   | 1000      | 2,211.231 ns | 168.7053 ns |  9.2473 ns |
+| DataHashFunctionCrc16  | 1000      | 3,436.690 ns | 937.8586 ns | 51.4072 ns |
+| DataHashFunctionCrc32  | 1000      | 3,422.574 ns | 186.1896 ns | 10.2057 ns |
+| SystemIoHashingCrc32   | 1000      |    67.414 ns |  40.4723 ns |  2.2184 ns |
+| Crc32NetCrc32          | 1000      |    63.423 ns |   9.1970 ns |  0.5041 ns |
+| NullFxCrc32C           | 1000      |   481.671 ns |  80.7925 ns |  4.4285 ns |
+| DataHashFunctionCrc32C | 1000      | 3,419.834 ns | 594.8965 ns | 32.6083 ns |
+| Crc32NetCrc32C         | 1000      |    63.873 ns |   8.2164 ns |  0.4504 ns |
+| NullFxCrc64            | 1000      |   534.611 ns | 327.9056 ns | 17.9736 ns |
+| DataHashFunctionCrc64  | 1000      | 2,219.320 ns | 263.1521 ns | 14.4243 ns |
+| SystemIoHashingCrc64   | 1000      |    67.863 ns |  29.3969 ns |  1.6113 ns |
+| NullFxCrc16MassaK      | 1000      |   526.889 ns | 263.5753 ns | 14.4475 ns |
